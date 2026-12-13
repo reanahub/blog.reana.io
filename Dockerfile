@@ -21,7 +21,7 @@ COPY . /src
 WORKDIR /src
 RUN hugo ${HUGO_CMD} --destination=/target
 
-FROM docker.io/library/nginx:1.30.7-alpine
+FROM docker.io/library/nginx:1.30.9-alpine
 EXPOSE 8080
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=hugo /target /usr/share/nginx/html
